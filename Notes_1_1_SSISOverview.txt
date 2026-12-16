@@ -1,0 +1,194 @@
+SSIS is a Data Integration tool from Microsoft used for Data Extraction, Transformation and Loading.
+SSIS provides its services in the form of a GUI(Graphical User Interface) that is found in the software called Visual Studio and the component of SSIS is handled by SSDT(SQL Server Data Tools).
+The outcome of these activities that we perform in SSIS is either an SSIS project or an SSIS package. An SSIS package is stored in memory in the form of XML file having a .DTSX extension where DTS stands for (Data Transformation Services) and X stands for (XML).
+------------------------------
+Usage of SSIS:
+
+SSIS tools helps you to merge data from various sources.
+It is used to populate data marts and Data warehouses.
+It helps us to clean and standardize data.
+-------------------------------
+SSIS Architecture (High-Level)
+
+The core components of SSIS are:
+
+Control Flow
+Data Flow
+Connection Managers
+SSIS Catalog
+--------------------------------
+Object Model:
+
+Control Flow (Brain of SSIS):
+Control Flow controls the execution order of tasks in an SSIS package.
+
+Control Flow has 3 main components
+
+1. Tasks
+
+Smallest unit of work
+Performs a single operation
+
+Examples:
+Execute SQL Task
+Data Flow Task
+File System Task
+Script Task
+
+
+2. Containers
+Containers group tasks and control how many times they execute.
+Types:
+Sequence Container – groups tasks logically
+For Loop Container – repeats tasks for a fixed number of times
+Foreach Loop Container – loops through files, rows, objects
+
+Interview line:
+
+Containers help in grouping tasks, looping logic, and variable scoping.
+
+3. Precedence Constraints
+
+These control task execution flow.
+Types:
+Success – next task runs if previous succeeds
+Failure – runs if previous fails
+Completion – runs regardless of result
+
+Types of Precedence Constraints:
+Success
+Failure
+Completion
+-------------------------
+Connection Managers
+
+Connection Managers define how SSIS connects to source and destination systems.
+
+Examples:
+SQL Server
+Flat File
+Excel
+OLE DB
+ODBC
+
+Types of Connection Managers
+
+1.Package Scoped
+Available only within that package
+
+2.Project Scoped
+Shared across multiple packages in a project
+-------------------------
+Parameters (Runtime Inputs)
+
+Parameters are read-only values passed to packages at runtime.
+
+Key Characteristics:
+Can be used outside the package
+Do not change during execution
+Do not support expressions
+Used for environment-specific values
+
+Types:
+Project Parameters – shared across all packages
+Package Parameters – limited to one package
+-------------------------
+Variables
+
+Variables store values that can change during execution.
+
+Key Characteristics:
+Support expressions
+Cannot be scoped at project level
+Used for looping, dynamic SQL, file names, counters
+-------------------------
+Logging in SSIS
+
+Logging helps track what happened during execution.
+
+Why Logging?
+Debug failures
+Performance analysis
+Audit and monitoring
+
+Log Providers:
+SQL Server tables
+Text files
+XML files
+Windows Event Log
+
+Types of Logging:
+Built-in logging
+Custom logging
+-------------------------
+Error Handling in SSIS
+
+Error handling ensures:
+Package does not fail completely
+Bad data is redirected for review
+
+Error Handling Techniques:
+
+Control Flow:
+Event Handlers
+Failure precedence constraints
+
+Data Flow:
+Error output paths (Redirect Row)
+Error columns
+-------------------------
+Data Flow (Heart of ETL)
+
+Data Flow is where actual ETL happens.
+
+Data Flow handles extraction, transformation, and loading of data.
+
+Three Components of Data Flow
+1. Source Adapters
+
+Extract data from sources.
+
+Examples:
+OLE DB Source
+Flat File Source
+Excel Source
+
+2. Transformations
+Modify data in-memory.
+
+Examples:
+Lookup
+Aggregate
+Sort
+Derived Column
+Merge / Union All
+
+Used for cleansing and business logic.
+
+3. Destination Adapters
+
+Load data into destination.
+
+Examples:
+OLE DB Destination
+Flat File Destination
+Excel Destination
+------------------------------
+SSIS Catalog (SSISDB)
+
+SSIS Catalog is used to:
+Store
+Execute
+Monitor
+Log SSIS packages
+
+Key Points:
+Stored in SSISDB database
+Executed via SSMS or T-SQL
+Supports versioning
+Enables security and role-based access
+
+Environments:
+Used to test packages with different values
+Common environments: DEV, QA, PROD
+------------------------------

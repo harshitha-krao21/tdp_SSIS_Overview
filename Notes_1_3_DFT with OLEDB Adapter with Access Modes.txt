@@ -1,0 +1,21 @@
+OLEDB Source and Destination Adapters with Fast Load Options:
+
+
+OLEDB:
+OLEDB stands for (Object Linking and Embedding Databases). It is an access technology developed by Microsoft. It is a group of API(Application Programming Interface) that is used to facilitate access to application data of different file formats including spreadsheets, SQL Database Management Systems (DBMS), and Personal Databases.
+
+OLEDB is the COM(Component Object Model) of the Microsoft Data Access Component(MDAC) software package which is used to read and write data.
+
+OLDEB source and Destination adapters use OLEDB connection manager to connect to the server or any other data source to transfer data from one place to another. 
+
+
+
+OLEDB Destination Fast Load options:
+
+Keep Identity: Check this option if an identity constraint is applied to that particular column of the target table. Otherwise, an error will be shown.
+
+Table Lock: Lock the table while data is loaded (This will increase the performance)
+
+Keep Nulls: If the default is set to anything in the target table and if there is a null value in the source table then checking this option will show the NULLs otherwise if unchecked it will show the default value.
+
+Check: If there is a check constraint on the target table if you uncheck this option then it will override the check constraint otherwise it will go according to the check constraint.

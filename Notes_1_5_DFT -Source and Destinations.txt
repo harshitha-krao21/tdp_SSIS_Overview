@@ -1,0 +1,99 @@
+ODBC, ADO.NET, RAW Files Source and Destination, XML Source and SQL Server Destination
+
+
+ODBC(Open Database Connectivity):
+
+
+It is an API(Application Programming Interface) for accessing data from databases. In 1992 Microsoft partnered with Simba Technologies to create the world's first ODBC driver. By using ODBC statements in a program you can access files from a number of databases. In addition to the ODBC software, a separate module or driver is needed for each database to be accessed.
+
+ODBC is standard to unify access to SQL databases.
+
+Today ODBC standard is more common than OLEDB and ADO.net because ODBC is widely supported(Including support from ORACLE and IBM) and is a cross-platform data access standard. In today's world, ODBC and JDBC are widely accepted data access standards.
+
+ODBC uses SQL as a Database access language.
+
+ODBC makes use of DSN(Data Source Name), It is a name that the application uses to request a connection to an ODBC-compliant data source. It stores the connection name, directory, database driver, UserID , Password, etc.
+
+ODBC destination can be used to bulk load the data. ODBC destination cannot create a table on the fly which means we have to have a table already created in the database.
+
+DSN : Driver={SQL Server Native Client 11.0};server=.;trusted_connection=Yes;app=Microsoft® Visual Studio®;wsid=INNOPHLTXETR031;database=V38;language=us_english
+
+
+----------------------------------------
+ADO.NET Source and Destination:
+
+ADO .NET is a data access technology developed by Microsoft so it should be used by the components of Microsoft .Net framework for grabbing data from the data source. Products like VB.NET, Visual C#.NET, ASP .NET, etc. can make use of this technology.
+
+ADO stands for Active X Data Objects.
+
+It uses an ADO .NET connection manager to connect an ADO .NET-compliant database which is of course SQL Server.
+----------------------------------------
+
+
+Q. What is the use of ADO .NET as compared to OLEDB and ODBC?
+Ans. The ADO .NET source and ADO .NET Destination component in SQL Server Integration Services(SSIS) are used for connection to and interacting with relational databases using ADO .NET technology. These components are similar in purpose to the OLEDB Source and Destination, as well as the ODBC source and destination components, but they are specifically designed for data access.
+
+----------------------------------------
+Comparison of ADO.NET Source and Destination with OLEDB and ODBC Components
+
+ASPECT				ADO.NET SOURCE AND DESTINATION							OLEDB AND ODBC SOURCE AND DESTINATION
+TECHNOLOGY			Specifically designed for ADO.NET data access.						Provides general database connectivity, not specific to ADO.NET.
+DATABASE COMPATIBILITY		Native connectivity for SQL Server, Oracle, MySQL, and others.			Connects to a wide range of databases, including non-relational sources.
+PERFORMANCE & EFFICIENCY	Optimized for high performance when working with SQL Server.		Suitable for various data sources but may not be as optimized as ADO.NET.
+CROSS-PLATFORM SUPPORT	         Primarily designed for Windows-based environments.				Available for Windows, Linux, and macOS, enabling broad compatibility.
+LEGACY SUPPORT		       Focuses on modern database access using .NET technology.				Well-established technologies are used for legacy and non-relational systems.
+ADOPTION	Common in applications using .NET for efficient data handling.				Widely adopted for broad system compatibility and integration.
+--------------------
+Raw File Source and Destination:
+
+
+A raw file is a file that is native to the OS(Operating system) and is not in human understandable format. Since it works closer to the OS that is why it doesn't need any translation. But to access the contents of the Raw file we would require raw file source and destination.
+
+Raw file source and destination do not require any connection manager.
+
+Raw file Destination has different write options:
+Create always: It will always create a RAW file.
+Create once: It will create a raw file only once.
+Append: Once the file has been created with the data if we want to add more data to that file we can append it here.
+Truncate and Append: The existing information will be truncated and new information will be updated.
+
+Raw files are useful for implementing parallel data import logic since we can split the file over multiple raw files and then import them in parallel.
+
+Raw files cannot be edited or consumed outside of SSIS, which makes them unable for data staging purposes.
+----------------------
+
+| **ASPECT**      | **FLAT FILE**                                                   | **RAW FILE**                                           |
+| --------------- | --------------------------------------------------------------- | ------------------------------------------------------ |
+| **USAGE**       | Commonly used to export relational database data for later use. | Designed for high-performance data transfers.          |
+| **PERFORMANCE** | Not recommended for performance efficiency.                     | Optimized for fast data processing and transfer.       |
+| **FILE FORMAT** | Often in `.CSV` or `.TXT` format.                               | Stored in native format without conversion.            |
+| **PARSING**     | Requires parsing and validation before processing.              | No translation is needed and requires minimal parsing. |
+
+
+Conclusion:
+If you need to export the data into a file to be used in other systems or to be published, you will be best served with the data that is widely used in SSIS Flat files.
+
+But if you need to dump the data for use in different ETL stages for that Raw files are recommended.
+
+----------------------------------------
+
+XML Source
+XML Source is used to read the contents of an XML file and convert that into a tabular format and transfer it to the destination. It uses an XSD (XML Schema Definition) file, that holds the schema-related information of the XML and is used by the source to create a Tabular format based on the information held by the XSD file.
+
+----------------------------------------
+
+Inline Schema:
+The Inline Schema option in the XML Source component is used when you want to specify the schema of your XML data directly within the XML source itself. This means that the XML source contains information about the structure of the data, such as element and attribute names, data types, and hierarchy, allowing SSIS to parse and extract data without relying on the external XSD File or a predefined schema.
+
+----------------------------------------
+
+SQL Server Destination:
+
+
+This is used to Bulk Insert data coming from various data sources.
+It makes use OLEDB connection manager. 
+It uses the fast load options just like the OLEDB destination. But it has more options compared to OLEDB.
+It you are dealing with a huge amount of data then consider using this over OLEDB Destination because it is more centric towards dealing with huge amount of data and it will optimize the performance.
+It cannot get the data from a remote server.
+SQL Server Destination does not have any source adapter.
+--------------

@@ -1,0 +1,24 @@
+Flat File and Excel Source and Destination Adapters
+
+
+Flat File Source and Destination:
+
+
+These adapters uses Flat File connection manager to grab the data from the Flat Files like .TXT or .CSV(Comma Separated Value) file format.
+
+It can grab data from files either in ANSI or UNICODE format. Windows - 1252 0r CP-1252(Codepage 1252) is single byte character encoding of the Latin alphabet, that is by default for eg. in (legacy components of) of Microsoft Windows for English and many European languages including Spanish, Portugal, French and German.
+
+
+Flat File connection manager has the capability to deal with data coming in different formats:
+
+Delimited: This Format is used to separate data from each other using row and column delimiters.
+Fixed Width: This format is used to separate data in flat files using column width. The format does not use any row delimiter
+Fixed Width with Row Delimiters: This format uses column width to separate the columns from each other but it separates the rows using row delimiter.
+Ragged Right: This is the same as the fixed width but the difference is that the last column is of variable length and it uses row delimiters.
+
+
+Excel Source and Destination
+
+Excel Source and Destination is pretty straight forward which includes features similar to the OLEDB source and destination. This is used to grab and transfer the data from an Excel file to an Excel file.
+
+Instead of Excel Source and Destination Examples we will cover Issues associated to Excel and Flat File Source.

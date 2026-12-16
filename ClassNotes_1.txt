@@ -1,0 +1,223 @@
+Install VS2019
+
+Click Data Processing -> Install
+-------
+After VS install, close it
+
+Install Integration Services Project
+-------
+Open VSCode
+File - New - Project
+Search Integration Services Project
+Name - Project_1
+Always know location and keep 1 location
+Click Create
+-----------
+SSIS - Sql server integration services (Does ETL)
+
+Integrates data
+diff types of files
+
+Performs ETL
+Can be done in sql server as well
+-----------
+ssis is a bi tool 
+ssas - analytical purposes
+ssrs - reporting purposes
+----------
+ssis 
+is relaced by azzure
+ssas,ssrs relaced by power bi
+------------
+ssis - does etl
+
+we create a db in ssms
+
+we treat it as dw - by treating tables as facts and dim
+-----------
+we dnt need to write lot of code in ssis. we do drag and drop. if we ned we can also write simple sql queries as well
+-------------
+Diff OF ETL IN SSMS AND SSIS
+(drag and drop)
+(Transactions)
+(Chekpoints)
+-------------
+lets assume extraction takes 4h, trans takes 6h.in loading there was some issue, then whole extraction and trans is failed and must be reexecuted.
+but if checkpoint is used, then extraction and trans does not need to be repeated. It just starts from where loading failed
+
+---------In VS---------
+RHS
+Sol exp
+ssis packages(dtsx) (x means xml, it can be ....)
+Rename packae - Introduction
+
+
+LHS:
+Server Explorer
+SSIS Toolbox
+
+Middle
+5 tabs
+Control Flow:
+Brain of ssis, accesses everything - contains diff types of Tasks
+It containers Container
+
+Data Flow:
+whatever etl solutions we create, it is created in data flow level bec when we click data flow, ssis oolbox changes - destination, src, trans
+
+just drag and drop dataflow from control flow.
+
+Parameters:
+to create variables, click black box rhs  - you have 3 options - add, move, delete
+scope
+
+variables created in a single package are limited to that package only
+----------
+var - dynamically changes
+scope of var is withing package
+------------
+Paramaeters - static vals are stored - add, del parameter
+When sensitive is set true, it is encrypted
+when Req is true, then val must be given
+
+
+param has 2 levels scope - package, project level
+
+param created inside package is package level param
+param created inside proj in sol exp is proj level param
+---
+event handlers - used for eh
+
+package explorer - connections, var
+
+diff bw system(already existing var) and user(creating by you new)
+---------------
+Storing flat file in ssms
+
+-----
+Other Sources:
+flatfile
+odbc etc...
+
+when we are working with sql server db - use oledb 
+non sql server - odbc
+ado do net env 
+flat file
+excel file
+---------------
+destinations
+
+---------
+-
+diff bw oledb, odbc, ado do net
+----------
+study all options in src file editor
+-------------
+Connection - (to access) giving path or location of file . we create a connection to host name, db name
+-----------
+Columns - keep needed colmns
+Error op - will see later
+-----------
+to edit a src file:
+
+go to connection mgr, click on edit
+--------------
+click ok. Join blue line to dest file. - bluwe line transfers data from src file to dest file
+---------
+Edit destination editor:
+-------------
+local host ?
+----
+why need ssms ? - we query. gui to access db
+-----------
+server name - local host(.) or server name
+select db
+Test connection
+---
+Now you can see destination file in connection mgr
+---------
+by giving table details, the data gets saved as table - bydefault destination is the tablename
+----------
+Mapping (connect/select dropdowns)
+-
+now you can see the table in ssms(whichever server you mentioned)
+-----
+you can oly see structure. bec it is not yet exceuted, you dnt see data
+--
+in vs, click start - green tick, #of rows, click stop.
+
+you can see exec result as well in middle page now
+----------
+now see ssms, you can see data
+------------
+Now, see if you need transformation - 
+
+it looks clean, but you can see id col is stored as varchar.
+
+so, do transformation
+-----------------
+next lets do src - odbc, destination - flat file
+
+when there are multiple tasks in control flow, then you can disable if u dnt want to run together
+
+for src connection mgr, choose 'New Connection String' - build - create New DCN Name - select drivers(set of files req to perform tasks) - sql server native client 11.0-
+next-give name - next 
+
+give server name - .
+next
+windows auth
+
+check he checkbox - chg db to advworks2016
+
+next
+
+finish
+
+----
+data access mode - tablename (select any table with cols selection as well)
+
+ok
+----------
+dest - flat file
+
+
+----
+types of delimiter
+
+delimited
+fixed width
+ragged right
+------
+why we haave 4 delimmiters ? (for viz)
+----------
+src - olebd, destination -excel
+
+excel - 97-2003 for vs2019  xlsx
+vs2020- 2007 - xlx
+------------
+signed and unsigned integerers ?
+------------
+When to Use What? (Very Important)
+
+Use OLE DB when:
+Source/Destination is SQL Server
+Performance is critical
+Bulk load is needed
+
+Use ODBC when:
+Connecting to non-Microsoft databases
+Cross-platform access is required
+
+Use ADO.NET when:
+Working with .NET applications
+Using XML, Web Services
+Writing custom scripts
+
+One-Line Interview Summary
+
+OLE DB is best for SQL Server and high performance, ODBC is best for cross-platform database access, and ADO.NET is best for .NET-based and disconnected data access.
+------------
+
+
+
+
