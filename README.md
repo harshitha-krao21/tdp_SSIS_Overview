@@ -1,1 +1,1 @@
-# tdp_SSIS_Overview
+SSIS learning notes covering ETL fundamentals, SSIS architecture, Control Flow, Data Flow Tasks, XML framework, connection managers, OLE DB, ODBC, ADO.NET, Flat File, Excel, and various source and destination adapters with practical examples.
